@@ -1,12 +1,13 @@
 ---
 type: open-questions
-project: Example Project
-status: active
+project: example-project
+status: current
 updated: 2026-01-01
+summary: "What is still unknown for Example Project, and who can answer it."
 ---
 
 # Example Project Open Questions
 
-Move a line to [[Example Project Decisions]] once it's answered.
+Part of [[Example Project]]. Move a line to [[Example Project Decisions]] once it's answered.
 
-- [ ] Question still waiting on an answer?
+- [ ] What is unknown, and who can answer it.

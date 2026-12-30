@@ -2,7 +2,7 @@
 vault/
 .env
 .env.*
-projects/
+/projects/
 
 # Skills are copied in from site-loop-kit (see README)
 skills/

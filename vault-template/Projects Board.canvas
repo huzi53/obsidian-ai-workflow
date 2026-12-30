@@ -1,0 +1,9 @@
+{
+	"nodes": [
+		{"id": "a100000000000001", "type": "group", "x": 0, "y": 0, "width": 440, "height": 420, "label": "Needs a decision", "color": "3"},
+		{"id": "a100000000000002", "type": "group", "x": 480, "y": 0, "width": 440, "height": 420, "label": "Active", "color": "4"},
+		{"id": "a100000000000003", "type": "group", "x": 960, "y": 0, "width": 440, "height": 420, "label": "Paused or done", "color": "6"},
+		{"id": "a100000000000004", "type": "file", "file": "Projects/Example Project/Example Project.md", "x": 500, "y": 40, "width": 400, "height": 340}
+	],
+	"edges": []
+}

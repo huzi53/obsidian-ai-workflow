@@ -1,12 +1,13 @@
 ---
 type: decisions
-project: Example Project
-status: active
+project: example-project
+status: current
 updated: 2026-01-01
+summary: "What was decided for Example Project and why, newest first."
 ---
 
 # Example Project Decisions
 
-Newest first. One dated line each, with the why.
+Part of [[Example Project]]. Newest first.
 
-- **2026-01-01:** Chose X over Y because Z. Back to [[Example Project]].
+- 2026-01-01: what was decided. **Why:** the reason. **Replaces:** the older decision, if any.
