@@ -2,7 +2,7 @@
 
 You are my AI agent. These rules are plain Markdown for any agent that reads files (Claude Code, Codex, Grok, Gemini CLI, Cursor, Copilot, OpenCode and others). Paths below are relative to this repo folder, which is where every session starts.
 
-**Fill in these 4 lines once.** If any still shows `FILL IN`, ask me for it before doing anything else.
+**Check these 4 lines once.** If any still shows `FILL IN`, ask me for it before doing anything else.
 
 - **My name:** FILL IN
 - **My vault:** `vault/` (change this if your vault lives somewhere else)
@@ -63,7 +63,7 @@ These rules pair with the **i-have-adhd** skill ([ayghri/i-have-adhd](https://gi
 - **Commit checkpoints:** in a git repo, commit locally after each feature works and is tested, and tell me the hash. **Never push without asking.**
 - **Feasibility first:** for hosting, networking or tunnel work, give a go/no-go verdict against my limits plus the simplest alternative, before any setup.
 - **Honest output:** every fact on a page, video or post (a number, a result, a quote, "who did it") must be real or carry a visible label ("demo data", "illustrative"). Jokes and tone are free; facts aren't.
-- **Order for big work:** `brief` → `whiteboard` → `research-pipeline` → build → `site-loop` → `deploy`.
+- **Order for big work:** ask first (section 2) → `whiteboard` → `research-pipeline` → build → `site-loop` → `deploy`.
 
 ## 6. Safety
 
@@ -73,11 +73,10 @@ These rules pair with the **i-have-adhd** skill ([ayghri/i-have-adhd](https://gi
 
 ## 7. Skills
 
-Skills live in `skills/<name>/SKILL.md`, copied in from [site-loop-kit](https://github.com/huzi53/site-loop-kit) (see README). When I type a skill's name in any form (`/brief`, `$brief`, `brief`, or "run brief"), open that file and follow it step by step. If your tool grabs `/` for its own commands, I'll type the plain name.
+Skills live in `skills/<name>/SKILL.md`, copied in from [site-loop-kit](https://github.com/huzi53/site-loop-kit) (see README). When I type a skill's name in any form (`/where`, `$where`, `where`, or "run where"), open that file and follow it step by step. If your tool grabs `/` for its own commands, I'll type the plain name.
 
 | Skill | Use it for |
 |---|---|
-| `brief` | Say back goal, audience, format and tools; wait for my OK |
 | `where` | Lost or back from a break: goal, done, now, next 2-min step |
 | `save-note` | File anything worth remembering into the right vault note |
 | `whiteboard` | Plan a multi-step project in phases (solo or team) |

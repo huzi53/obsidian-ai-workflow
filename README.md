@@ -14,9 +14,43 @@ Made by **Huzi**. I have ADHD, so the whole system is built around one idea: I s
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | **The rules.** One file every AI tool reads: vault, routine, answer format, research, build and safety rules. |
 | [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | Tiny pointers that load `AGENTS.md` in Claude Code and Gemini CLI. |
-| Skills | **Not in this repo any more.** The 10 skills (brief, where, save-note, whiteboard, research-pipeline, site-loop, deploy, prove-test, missed-links, vault-check) now live in **[site-loop-kit](https://github.com/huzi53/site-loop-kit)**, so there's one up-to-date copy. Setup step 2 copies them in. |
+| Skills | The 9 skills live in **[site-loop-kit](https://github.com/huzi53/site-loop-kit)**, so there's one up-to-date copy. Setup step 2 copies them in. |
 | [`vault-template/`](vault-template/) | An empty starter vault: index, one example project hub with Research / Decisions / Open Questions notes. |
 | `.gitignore` | Keeps your `vault/` and `.env` files out of git. |
+
+---
+
+## Set it up (10 min)
+
+The cloned folder is your workspace: start every AI session inside it, so the rules, skills and vault are all in one place.
+
+1. **Get the files.** Clone the repo (or download the ZIP):
+   ```
+   git clone https://github.com/huzi53/obsidian-ai-workflow
+   ```
+2. **Get the skills.** Clone [site-loop-kit](https://github.com/huzi53/site-loop-kit) into your home folder (its tools look for it there), then copy its `skills/` folder into this repo as `skills/` (git-ignored here):
+   ```
+   cd ~
+   git clone https://github.com/huzi53/site-loop-kit
+   ```
+   Claude Code users can install them as a plugin instead: see the [site-loop-kit README](https://github.com/huzi53/site-loop-kit#install).
+3. **Make your vault.** Copy `vault-template/` to a new folder called `vault/` inside the repo. `vault/` is git-ignored, so your private notes never get pushed. Open it in [Obsidian](https://obsidian.md) if you like; the AI only needs the folder. Keep `vault-template/` as is: the AI copies it for each new project. Already have a vault? Put its path in `AGENTS.md` instead.
+   Put the code for each project in `projects/<name>/` (also git-ignored), each as its own git repo, so the AI's local commits land there and not in this one.
+4. **Fill in `AGENTS.md`.** Replace the 3 `FILL IN` lines at the top: your name, country and limits. Change the vault path only if yours isn't `vault/`.
+5. **Start your AI tool in the repo folder.** It picks up the rules like this:
+
+| Tool | How it picks up the rules | Skills |
+|---|---|---|
+| **Claude Code** (tested) | Reads `CLAUDE.md`, which loads `AGENTS.md` | Install the site-loop-kit plugin, or copy `skills/*` to `.claude/skills/`, then type `/where` etc. (`/toolkit:where` with the plugin) |
+| **Codex CLI** | Reads `AGENTS.md` on its own | Type `where` or "run where" (AGENTS.md tells it where the skill files are) |
+| **Gemini CLI** | Reads `GEMINI.md`, which loads `AGENTS.md` | Say "follow skills/where/SKILL.md" |
+| **Any other agent** (Grok, Cursor, Copilot...) | Tell it at the start: "Read AGENTS.md and follow it" | Say "follow skills/<name>/SKILL.md" |
+
+6. **Try it.** Start a session and type `where`, then ask for something small. You should get the answer first and one next step at the end.
+
+### Optional: install the ADHD skill
+
+The answer format in `AGENTS.md` pairs with **[i-have-adhd](https://github.com/ayghri/i-have-adhd)** by Ayoub G. It's a separate skill that shapes every reply for an ADHD reader, and it supports Claude Code, Codex, Grok, Gemini CLI, Cursor, Copilot and more. Follow its [install guide](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md) for your tool. When both are on, it handles the style and `AGENTS.md` handles the workflow.
 
 ---
 
@@ -41,7 +75,7 @@ For big projects, the skills chain together:
 
 ```mermaid
 flowchart LR
-    b[brief] --> w[whiteboard] --> r[research-pipeline] --> x[build] --> s[site-loop] --> p[deploy]
+    w[whiteboard] --> r[research-pipeline] --> x[build] --> s[site-loop] --> p[deploy]
 ```
 
 How the vault is laid out:
@@ -76,47 +110,12 @@ These are the ideas behind the rules. Each one came from something going wrong.
 
 ---
 
-## Set it up (10 min)
-
-The cloned folder is your workspace: start every AI session inside it, so the rules, skills and vault are all in one place.
-
-1. **Get the files.** Clone the repo (or download the ZIP):
-   ```
-   git clone https://github.com/huzi53/obsidian-ai-workflow
-   ```
-2. **Get the skills.** Clone [site-loop-kit](https://github.com/huzi53/site-loop-kit) into your home folder (its tools look for it there), then copy its `skills/` folder into this repo as `skills/` (git-ignored here):
-   ```
-   cd ~
-   git clone https://github.com/huzi53/site-loop-kit
-   ```
-   Claude Code users can install them as a plugin instead: see the [site-loop-kit README](https://github.com/huzi53/site-loop-kit#install).
-3. **Make your vault.** Copy `vault-template/` to a new folder called `vault/` inside the repo. `vault/` is git-ignored, so your private notes never get pushed. Open it in [Obsidian](https://obsidian.md) if you like; the AI only needs the folder. Keep `vault-template/` as is: the AI copies it for each new project. Already have a vault? Put its path in `AGENTS.md` instead.
-   Put the code for each project in `projects/<name>/` (also git-ignored), each as its own git repo, so the AI's local commits land there and not in this one.
-4. **Fill in `AGENTS.md`.** Replace the 4 `FILL IN` lines at the top: your name, vault path, country and limits.
-5. **Start your AI tool in the repo folder.** It picks up the rules like this:
-
-| Tool | How it picks up the rules | Skills |
-|---|---|---|
-| **Claude Code** (tested) | Reads `CLAUDE.md`, which loads `AGENTS.md` | Install the site-loop-kit plugin, or copy `skills/*` to `.claude/skills/`, then type `/brief` etc. |
-| **Codex CLI** | Reads `AGENTS.md` on its own | Type `brief` or "run brief" (AGENTS.md tells it where the skill files are) |
-| **Gemini CLI** | Reads `GEMINI.md`, which loads `AGENTS.md` | Say "follow skills/brief/SKILL.md" |
-| **Any other agent** (Grok, Cursor, Copilot...) | Tell it at the start: "Read AGENTS.md and follow it" | Say "follow skills/<name>/SKILL.md" |
-
-6. **Try it.** Start a session and type `where`, then ask for something small. You should get the answer first and one next step at the end.
-
-### Optional: install the ADHD skill
-
-The answer format in `AGENTS.md` pairs with **[i-have-adhd](https://github.com/ayghri/i-have-adhd)** by Ayoub G. It's a separate skill that shapes every reply for an ADHD reader, and it supports Claude Code, Codex, Grok, Gemini CLI, Cursor, Copilot and more. Follow its [install guide](https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md) for your tool. When both are on, it handles the style and `AGENTS.md` handles the workflow.
-
----
-
 ## The skills
 
 The skills live in [site-loop-kit](https://github.com/huzi53/site-loop-kit) (setup step 2 copies them in). Each is a plain Markdown file with step-by-step instructions. Tools that support `SKILL.md` folders load them as commands; any other tool can just be told "follow skills/<name>/SKILL.md".
 
 | Skill | When to use it |
 |---|---|
-| [`brief`](https://github.com/huzi53/site-loop-kit/blob/main/skills/brief/SKILL.md) | Before a big or vague task: 3 lines (goal, format, tools), then wait for OK |
 | [`where`](https://github.com/huzi53/site-loop-kit/blob/main/skills/where/SKILL.md) | Back from a break or lost: goal, done ✅, now, next 2-min step |
 | [`save-note`](https://github.com/huzi53/site-loop-kit/blob/main/skills/save-note/SKILL.md) | Anything worth remembering, filed into the right vault note |
 | [`whiteboard`](https://github.com/huzi53/site-loop-kit/blob/main/skills/whiteboard/SKILL.md) | Plan a big project in phases on an Obsidian canvas, tagged solo or team |
